@@ -9,6 +9,7 @@ tags:
   - elasticsearch
   - context-aware-ai
   - local-first
+  - human-in-the-loop
 application version: v4
 ---
 
@@ -54,7 +55,7 @@ start_querylens.bat
 
 Open `http://127.0.0.1:8000`.
 
-> [!warning] Local use only
+> Local use only
 > QueryLens has no authentication yet. Keep it bound to `127.0.0.1` and do not
 > expose it to a shared network without an authenticating reverse proxy.
 
@@ -62,13 +63,13 @@ Open `http://127.0.0.1:8000`.
 
 ## Executive summary
 
-QueryLens is a **self-hosted AI assistant** that lets support and operations teams ask questions about live Elasticsearch data in plain English, without writing database queries.
+QueryLens is a context-aware **self-hosted AI assistant** that lets support and operations teams ask questions about live Elasticsearch data in plain English, without writing database queries.
 
 The key design choice is that **nothing touches the data until a human approves it**. Every question becomes a readable plan showing what the system intends to do, which query it will run, what risks or cost concerns were found, and why. Only after explicit approval does a read-only query run against Elasticsearch.
 
-Today the web application is working end to end: chat, approval, results, follow-up questions, quick lookups, data-freshness indicators, and a persistent results board. It has been verified against a live Elasticsearch 9.4.2 cluster using both supported query languages.
+Today the web application is working end to end: chat, approval, results, follow-up questions, quick lookups, data-freshness indicators, and a persistent results board. It has been verified against a live Elasticsearch 9.4 cluster using both supported query languages.
 
-> [!success] Why this matters
+> Why this matters
 > - Faster answers for support and operations teams.
 > - Less dependence on specialists to write queries.
 > - Customer data stays inside our environment — no external AI service is used.
@@ -108,7 +109,7 @@ Useful transaction data already sits in Elasticsearch, but asking a question nor
 | Capability                       | What it means for a user                                                                                                                                                                        |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Plain-English questions**      | Users ask about transaction volumes, failures, partners, countries, currencies, error codes, and time windows without knowing query syntax.                                                     |
-| **Two query languages**          | ES\|QL is used for analytics; DSL is used for document-style lookups. An automatic mode chooses where possible.                                                                                 |
+| **Two query languages**          | ES|QL is used for analytics; DSL is used for document-style lookups. An automatic mode chooses where possible.                                                                                 |
 | **Human-in-the-loop approval**   | The approval card shows the plain-English intent, the actual query, risk level, and reviewer findings. Approval is bound to the exact query text.                                               |
 | **Automatic checks and review**  | Deterministic checks verify fields, time bounds, filters, and result limits. A second AI “Evaluator” reviews the question, intent, and query for coverage, cost, time range, and resolvability. |
 | **Regeneration on blockers**     | If a check fails, the system retries with specific feedback. Warnings are displayed but do not automatically block approval.                                                                    |
@@ -146,7 +147,7 @@ flowchart TD
     O --> Q["Audit row and trace id written locally"]
 ```
 
-> [!note] The important gate
+> The important gate
 > The approval step is enforced by the server, not just by the browser. If the query differs from the one reviewed, execution is rejected. The system never adopts a new query hash from an error response.
 
 ---
@@ -169,7 +170,7 @@ flowchart TD
 | **Evaluation**      | Golden-question harness                         | Eleven representative questions score intent, validation, Evaluator verdicts, and latency.                            |
 | **Packaging**       | Docker Compose demo plus a Windows launcher     | Composite stack is available for local demos; the Windows launcher is the verified day-to-day path on this machine.   |
 
-> [!info] Plain-language note
+> Plain-language note
 > “DSL” and “ES|QL” are two ways of asking Elasticsearch a question. Users never need to see them unless they choose to inspect the proposed query during approval.
 
 ---
@@ -185,9 +186,6 @@ flowchart TD
 | **Packaging**              | Docker Compose files exist for a self-contained demo, but Docker is not installed on this machine, so the Compose path is not yet verified here. |
 | **Latest change**          | A footer with the creator credit and LinkedIn link was added to the web app.                                                                     |
 
-> [!tip] Result of the live check
-> The first ES|QL attempt exposed a syntax issue that the automated checks had missed. It was fixed in the product: the query form now uses the correct equality operator, and a regression test prevents the issue from returning. This is a good example of the value of live verification before a wider rollout.
-
 ---
 
 ## 7. Limitations and next steps
@@ -199,20 +197,10 @@ flowchart TD
 | **No authentication yet**              | The app is intended for a single user on a local machine. It must not be exposed to a network without an authenticating reverse proxy.                                                                                 |
 | **Ollama only**                        | There is no cloud-model fallback. Model quality and response time depend on the local hardware; a plan can take a few minutes on a laptop CPU.                                                                         |
 | **Manual approval for every query**    | Risk-based or automatic approval is not enabled. This is deliberate: safety currently takes priority over speed.                                                                                                       |
-| **One main data domain**               | The built-in profile targets the xp2p transaction-log domain. Persona presets for other teams are deferred.                                                                                                            |
+| **One main data domain**               | The built-in profile targets the transaction-log domain. Persona presets for other teams are deferred.                                                                                                            |
 | **Bounded results**                    | Document retrieval is capped at 20 records and stored canvas cards hold only compact summaries. QueryLens is not a full BI or reporting platform.                                                                      |
 | **No cross-index joins or alerting**   | Questions that need joins across indices, scheduled reports, or Watchers-style alerts are out of scope for this version.                                                                                               |
-| **Freshness does not refresh results** | Live mode only updates the freshness badge. Previously executed results remain as they were and must be re-approved if rerun.                                                                                          |
-| **Live regression is early**           | Only two queries have been executed against the live cluster. Broader live testing and an updated ES\|QL baseline are still pending.                                                                                   |
-| **One evaluation-label caveat**        | In the golden-question set, one query is correctly written but labelled with the wrong intent shape. All 11 questions still pass the safety and quality gates; this is a scoring-label issue, not a functional defect. |
-
-### Recommended next steps
-
-1. **Decide the Streamlit reference client’s future** — keep it as a developer tool or retire it.
-2. **Refresh the ES|QL baseline** so reference reports include the corrected query syntax.
-3. **Add authentication** before any shared or network deployment.
-4. **Run a broader live regression** across the golden questions and the lookup / freshness / canvas flows.
-5. **Then consider** risk-based approval, persona presets, and alerting.
+| **Freshness does not refresh results** | Live mode only updates the freshness badge. Previously executed results remain as they were and must be re-approved if rerun.                                                     
 
 ---
 
