@@ -150,7 +150,7 @@ flowchart TD
 
 ---
 
-## 4. Screenshot placeholders
+## 4. Screenshots
 
 <img width="934" height="281" alt="image" src="https://github.com/user-attachments/assets/203b8aeb-3e64-4f94-bbe1-1d29af6f7498" />
 
