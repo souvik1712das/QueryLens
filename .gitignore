@@ -1,0 +1,42 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+
+# Streamlit / local secrets
+.streamlit/secrets.toml
+.env
+querylens/env
+
+# Local data / audit DB
+*.db
+*.sqlite3
+data/
+.querylens/
+
+# Test / tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Web app
+web/node_modules/
+web/dist/
+web/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Eval run artifacts (keep the latest report.md/report.json)
+tests/eval/logs/
+tests/eval/history/

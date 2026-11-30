@@ -1,0 +1,153 @@
+# Golden questions for the built-in xp2p preset.
+#
+# `expected` is intentionally loose. It checks the intent shape, the required
+# filters/grouping, and the fields/values that must appear in the generated
+# query. It does not require one exact query string.
+#
+# Fields:
+#   window_minutes  - time window ending at the reference timestamp (default 1440)
+#   tags            - free-form grouping labels for the report
+#   expected.shape  - scalar | terms | time_series | documents
+#   expected.metric - count | sum | avg | min | max | cardinality | none
+#   expected.filters/group_by - intent-level expectations (field + value)
+#   expected.must_contain_fields / must_contain_values - query-text expectations
+#   expected.forbidden - tokens that must not appear in the query text
+
+- id: failed_count_scalar
+  question: "How many transactions failed in the last 15 minutes?"
+  window_minutes: 15
+  tags: [support, scalar]
+  expected:
+    shape: scalar
+    metric: count
+    filters:
+      - {field: flag.keyword, op: eq, value: Fail}
+    must_contain_fields: [transaction_datetime, flag.keyword]
+    must_contain_values: [Fail]
+    forbidden: [script, runtime_mappings]
+
+- id: failed_by_flag
+  question: "How many failed transactions were there in the last 15 minutes, broken down by flag?"
+  window_minutes: 15
+  tags: [support, terms]
+  expected:
+    shape: terms
+    metric: count
+    filters:
+      - {field: flag.keyword, op: eq, value: Fail}
+    group_by: [flag.keyword]
+    must_contain_fields: [transaction_datetime, flag.keyword]
+    must_contain_values: [Fail]
+    forbidden: [script]
+
+- id: errors_top
+  question: "What are the top error codes for failed transactions in the last 24 hours?"
+  window_minutes: 1440
+  tags: [support, terms]
+  expected:
+    shape: terms
+    metric: count
+    filters:
+      - {field: flag.keyword, op: eq, value: Fail}
+    group_by: [error_code.keyword]
+    must_contain_fields: [error_code.keyword, transaction_datetime]
+    must_contain_values: [Fail]
+    forbidden: [script]
+
+- id: volume_by_hour
+  question: "Show the number of transactions per hour for the last 24 hours."
+  window_minutes: 1440
+  dialect: esql
+  tags: [monitoring, time_series]
+  expected:
+    shape: time_series
+    metric: count
+    must_contain_fields: [transaction_datetime]
+    forbidden: [script]
+
+- id: volume_by_country
+  question: "How many transactions were sent to each receiving country in the last 24 hours?"
+  window_minutes: 1440
+  tags: [monitoring, terms]
+  expected:
+    shape: terms
+    metric: count
+    group_by: [receiving_country.keyword]
+    must_contain_fields: [receiving_country.keyword, transaction_datetime]
+    forbidden: [script]
+
+- id: success_by_currency
+  question: "Break down successful transactions by receiving currency in the last 6 hours."
+  window_minutes: 360
+  tags: [ops, terms]
+  expected:
+    shape: terms
+    metric: count
+    filters:
+      - {field: flag.keyword, op: eq, value: Success}
+    group_by: [currency_receiving.keyword]
+    must_contain_fields: [currency_receiving.keyword, transaction_datetime]
+    must_contain_values: [Success]
+    forbidden: [script]
+
+- id: partner_volume
+  question: "Which sending partners had the most transactions in the last hour?"
+  window_minutes: 60
+  tags: [ops, terms]
+  expected:
+    shape: terms
+    metric: count
+    group_by: [sending_partner.keyword]
+    must_contain_fields: [sending_partner.keyword, transaction_datetime]
+    forbidden: [script]
+
+- id: amount_sum_by_partner
+  question: "What is the total send amount by sending partner in the last 24 hours?"
+  window_minutes: 1440
+  tags: [ops, terms]
+  expected:
+    shape: terms
+    metric: sum
+    metric_field: send_amount
+    group_by: [sending_partner.keyword]
+    must_contain_fields: [send_amount, sending_partner.keyword, transaction_datetime]
+    forbidden: [script]
+
+- id: transaction_lookup
+  question: "Find the transaction with MFS transaction ID 1234567890."
+  window_minutes: 1440
+  dialect: dsl
+  tags: [support, documents]
+  expected:
+    shape: documents
+    metric: none
+    must_contain_fields: [mfs_transaction_id.keyword]
+    must_contain_values: ["1234567890"]
+    forbidden: [script]
+
+- id: retry_lookup
+  question: "Show failed transactions that were retried, using the retry transaction ID in the last 24 hours."
+  window_minutes: 1440
+  tags: [support, documents]
+  expected:
+    shape: documents
+    metric: none
+    filters:
+      - {field: flag.keyword, op: eq, value: Fail}
+    must_contain_fields: [retry_mfs_transaction_id.keyword, flag.keyword, transaction_datetime]
+    must_contain_values: [Fail]
+    forbidden: [script]
+
+- id: corridor_rw_ke
+  question: "How many transactions were sent from Rwanda to Kenya in the last 24 hours?"
+  window_minutes: 1440
+  tags: [monitoring, scalar]
+  expected:
+    shape: scalar
+    metric: count
+    filters:
+      - {field: sending_country.keyword, op: eq, value: RW}
+      - {field: receiving_country.keyword, op: eq, value: KE}
+    must_contain_fields: [sending_country.keyword, receiving_country.keyword, transaction_datetime]
+    must_contain_values: [RW, KE]
+    forbidden: [script]

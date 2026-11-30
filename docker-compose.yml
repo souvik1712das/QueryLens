@@ -1,0 +1,110 @@
+# QueryLens demo stack: Elasticsearch + Ollama + QueryLens.
+#
+#   docker compose up --build
+#
+# The first run downloads Elasticsearch, Ollama, the Python dependencies, and the
+# qwen2.5-coder:7b model (several GB). Later runs are much faster. The seed
+# service recreates the demo index with fresh timestamps on every `up`, so the
+# "last 15 minutes" questions keep returning data.
+
+name: querylens
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.14.3
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - "9200:9200"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null || exit 1",
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 40s
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  # One-shot model pull. The CLI talks to the ollama service, so the model lands
+  # in the server's volume rather than this container.
+  ollama-pull:
+    image: ollama/ollama:latest
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["ollama pull qwen2.5-coder:7b"]
+    restart: "no"
+
+  # One-shot demo data. --reset keeps timestamps relative to the current time.
+  seed:
+    build: .
+    image: querylens:local
+    environment:
+      - QUERYLENS_ES_HOST=http://elasticsearch:9200
+      - QUERYLENS_ES_VERIFY_TLS=false
+      - QUERYLENS_SEED_COUNT=480
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    command: ["python", "scripts/seed_demo.py", "--reset"]
+    restart: "no"
+
+  querylens:
+    build: .
+    image: querylens:local
+    restart: unless-stopped
+    environment:
+      - QUERYLENS_LLM_URL=http://ollama:11434
+      - QUERYLENS_MODEL=qwen2.5-coder:7b
+      - QUERYLENS_LLM_TIMEOUT=600
+      - QUERYLENS_ES_HOST=http://elasticsearch:9200
+      - QUERYLENS_ES_VERIFY_TLS=false
+      - QUERYLENS_DIALECT=auto
+      - QUERYLENS_LOG_LEVEL=INFO
+    ports:
+      - "8501:8501"
+    volumes:
+      - querylens-data:/root/.querylens
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  esdata:
+  ollama:
+  querylens-data:
