@@ -1,5 +1,5 @@
 ---
-title: QueryLens - A Context-Aware AI Assistant for your Elasticsearch Data
+title: QueryLens - A context-aware AI Assistant for your Elasticsearch Data
 date: 2026-11-30
 owner: Souvik Das
 status: Current
