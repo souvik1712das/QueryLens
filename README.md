@@ -179,9 +179,9 @@ flowchart TD
 
 ---
 
-## 6. Limitations and next steps
+## 6. Limitations
 
-| Limitation                             | What it means                                                                                                                                                                                                          |
+| Current Limitation                             | What it means                                                                                                                                                                                                          |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **No authentication yet**              | The app is intended for a single user on a local machine. It must not be exposed to a network without an authenticating reverse proxy.                                                                                 |
 | **Ollama only**                        | There is no cloud-model fallback. Model quality and response time depend on the local hardware; a plan can take a few minutes on a laptop CPU.                                                                         |
