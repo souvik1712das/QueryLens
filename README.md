@@ -1,5 +1,5 @@
 ---
-title: QueryLens — Overview
+title: QueryLens - A Context-Aware AI Assistant for your Elasticsearch Data
 date: 2026-11-30
 owner: Souvik Das
 status: Current
@@ -14,8 +14,6 @@ application version: v4
 ---
 
 # QueryLens  — Overview
-
----
 
 ## Installation
 
@@ -154,6 +152,12 @@ flowchart TD
 
 ## 4. Screenshot placeholders
 
+<img width="934" height="281" alt="image" src="https://github.com/user-attachments/assets/203b8aeb-3e64-4f94-bbe1-1d29af6f7498" />
+
+<img width="938" height="281" alt="image" src="https://github.com/user-attachments/assets/8df1f6b1-ea15-41c2-a164-9d2f242c3e09" />
+
+<img width="1918" height="820" alt="image" src="https://github.com/user-attachments/assets/e48b354d-01b3-4698-b9e9-b85eb9258b13" />
+
 ---
 
 ## 5. Technology used
@@ -175,22 +179,7 @@ flowchart TD
 
 ---
 
-## 6. Current status and evidence
-
-| Area                       | Status                                                                                                                                           |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Core product**           | Built and working as the primary v4 web app. v3 remains the stable fallback.                                                                     |
-| **Approval model**         | Server-enforced, hash-bound approval; plans expire after 30 minutes.                                                                             |
-| **Live data verification** | Completed for one DSL query and one ES\|QL query on Elasticsearch 9.4.2.                                                                         |
-| **Automated quality**      | 208 Python tests pass; web production build passes; web/API parity checks pass.                                                                  |
-| **Packaging**              | Docker Compose files exist for a self-contained demo, but Docker is not installed on this machine, so the Compose path is not yet verified here. |
-| **Latest change**          | A footer with the creator credit and LinkedIn link was added to the web app.                                                                     |
-
----
-
-## 7. Limitations and next steps
-
-### Limitations today
+## 6. Limitations and next steps
 
 | Limitation                             | What it means                                                                                                                                                                                                          |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -204,7 +193,7 @@ flowchart TD
 
 ---
 
-## 8. Short glossary
+## 7. Short glossary
 
 | Term | Meaning |
 |---|---|
