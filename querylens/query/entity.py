@@ -1,6 +1,6 @@
 """Entity detection and field suggestions for bounded quick lookups.
 
-Given a pasted identifier (MFS transaction id, MSISDN, email, account number),
+Given a pasted identifier (transaction id, MSISDN, email, account number),
 suggest the mapped field most likely to contain it. Detection is deterministic:
 it uses the semantic model's field names and sampled value dictionaries, never
 an LLM and never an extra cluster query.
