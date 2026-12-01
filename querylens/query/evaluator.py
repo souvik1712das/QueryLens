@@ -28,7 +28,6 @@ MAX_BUCKETS = 1000
 
 _HIGH_CARDINALITY_TOKENS = (
     "transaction_id",
-    "mfs_transaction_id",
     "msisdn",
     "phone",
     "email",
