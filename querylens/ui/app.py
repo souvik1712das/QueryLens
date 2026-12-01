@@ -210,7 +210,7 @@ def _render_sidebar() -> None:
         )
         st.caption(f"QueryLens {__version__} · self-hosted · HITL enforced")
 
-        if st.button("📦 Load xp2p preset", key="ql_btn_preset", use_container_width=True):
+        if st.button("📦 Load Transaction Log preset", key="ql_btn_preset", use_container_width=True):
             ss.ql_index = TRANSACTION_LOG_PRESET.index
             ss.ql_time_field = TRANSACTION_LOG_PRESET.time_field
             ss.ql_domain = TRANSACTION_LOG_PRESET.domain
