@@ -48,7 +48,7 @@ from querylens.logging_config import (
     log_path,
     tail_log,
 )
-from querylens.presets import PRESETS, XP2P_PRESET
+from querylens.presets import PRESETS, TRANSACTION_LOG_PRESET
 from querylens.query.entity import EntityError, clean_value, detect_value_kind, suggest_fields
 from querylens.query.evaluator import run_evaluator
 from querylens.query.normalizer import records_from_result, result_meta
@@ -87,10 +87,10 @@ class RuntimeSettings:
     es_password: str = ""
     es_api_key: str = ""
     es_verify_tls: bool = True
-    index: str = XP2P_PRESET.index
-    time_field: str = XP2P_PRESET.time_field
-    domain: str = XP2P_PRESET.domain
-    mapping: str = XP2P_PRESET.mapping
+    index: str = TRANSACTION_LOG_PRESET.index
+    time_field: str = TRANSACTION_LOG_PRESET.time_field
+    domain: str = TRANSACTION_LOG_PRESET.domain
+    mapping: str = TRANSACTION_LOG_PRESET.mapping
     dialect: Dialect = Dialect.AUTO
 
     @classmethod
@@ -104,10 +104,10 @@ class RuntimeSettings:
             es_password=config.es.password,
             es_api_key=config.es.api_key,
             es_verify_tls=config.es.verify_tls,
-            index=XP2P_PRESET.index,
-            time_field=XP2P_PRESET.time_field,
-            domain=XP2P_PRESET.domain,
-            mapping=XP2P_PRESET.mapping,
+            index=TRANSACTION_LOG_PRESET.index,
+            time_field=TRANSACTION_LOG_PRESET.time_field,
+            domain=TRANSACTION_LOG_PRESET.domain,
+            mapping=TRANSACTION_LOG_PRESET.mapping,
             dialect=config.dialect,
         )
 
