@@ -30,7 +30,7 @@ from querylens.logging_config import (
     tail_log,
     trace_context,
 )
-from querylens.presets import XP2P_PRESET
+from querylens.presets import TRANSACTION_LOG_PRESET
 from querylens.query.evaluator import run_evaluator
 from querylens.query.normalizer import records_from_result, result_meta
 from querylens.query.pipeline import PipelineError, PlanResult, QueryPipeline
@@ -117,10 +117,10 @@ def _init_state() -> None:
     ss.setdefault("ql_es_info", {})
     ss.setdefault("ql_es_error", "")
     ss.setdefault("ql_esql_available", False)
-    ss.setdefault("ql_index", XP2P_PRESET.index)
-    ss.setdefault("ql_time_field", XP2P_PRESET.time_field)
-    ss.setdefault("ql_domain", XP2P_PRESET.domain)
-    ss.setdefault("ql_mapping", XP2P_PRESET.mapping)
+    ss.setdefault("ql_index", TRANSACTION_LOG_PRESET.index)
+    ss.setdefault("ql_time_field", TRANSACTION_LOG_PRESET.time_field)
+    ss.setdefault("ql_domain", TRANSACTION_LOG_PRESET.domain)
+    ss.setdefault("ql_mapping", TRANSACTION_LOG_PRESET.mapping)
     ss.setdefault("ql_dialect", env.dialect.value)
     ss.setdefault("ql_time_preset", "24 hours")
     ss.setdefault("ql_discovered_model", None)
@@ -211,10 +211,10 @@ def _render_sidebar() -> None:
         st.caption(f"QueryLens {__version__} · self-hosted · HITL enforced")
 
         if st.button("📦 Load xp2p preset", key="ql_btn_preset", use_container_width=True):
-            ss.ql_index = XP2P_PRESET.index
-            ss.ql_time_field = XP2P_PRESET.time_field
-            ss.ql_domain = XP2P_PRESET.domain
-            ss.ql_mapping = XP2P_PRESET.mapping
+            ss.ql_index = TRANSACTION_LOG_PRESET.index
+            ss.ql_time_field = TRANSACTION_LOG_PRESET.time_field
+            ss.ql_domain = TRANSACTION_LOG_PRESET.domain
+            ss.ql_mapping = TRANSACTION_LOG_PRESET.mapping
             ss.ql_discovered_model = None
             st.rerun()
 
