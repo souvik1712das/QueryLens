@@ -21,7 +21,7 @@ if exist "%ENVFILE%" (
 )
 
 rem Local defaults. Values already in the environment or env file win.
-if not defined QUERYLENS_ES_HOST set "QUERYLENS_ES_HOST=https://onafriqrealtimeanalytics.com/elasticsearch"
+if not defined QUERYLENS_ES_HOST set "QUERYLENS_ES_HOST=https://your-elasticsearch-cluster.com/elasticsearch"
 if not defined QUERYLENS_MODEL set "QUERYLENS_MODEL=qwen2.5-coder:7b"
 if not defined QUERYLENS_DIALECT set "QUERYLENS_DIALECT=auto"
 if not defined QUERYLENS_API_HOST set "QUERYLENS_API_HOST=127.0.0.1"
