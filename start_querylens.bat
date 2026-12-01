@@ -55,7 +55,7 @@ echo.
 echo API URL : http://%QUERYLENS_API_HOST%:%QUERYLENS_API_PORT%
 echo ES host : %QUERYLENS_ES_HOST%
 echo Model   : %QUERYLENS_MODEL%
-echo Index   : xp2p_logging_unique_txn  ^(time field: transaction_datetime^)
+echo Index   : transaction_log  ^(time field: transaction_datetime^)
 echo Press Ctrl+C to stop the API.
 echo.
 
