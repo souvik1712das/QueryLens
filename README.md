@@ -1,5 +1,5 @@
 ---
-title: QueryLens - A context-aware AI for your Elasticsearch Data
+title: QueryLens - A context-aware AI Agent for your Elasticsearch Data
 date: 2026-11-30
 owner: Souvik Das
 status: Current
@@ -61,7 +61,7 @@ Open `http://127.0.0.1:8000`.
 
 ## Executive summary
 
-QueryLens is a context-aware **self-hosted AI assistant** that lets support and operations teams ask questions about live Elasticsearch data in plain English, without writing database queries.
+QueryLens is a context-aware **self-hosted AI Agent** that lets support and operations teams ask questions about live Elasticsearch data in plain English, without writing database queries.
 
 The key design choice is that **nothing touches the data until a human approves it**. Every question becomes a readable plan showing what the system intends to do, which query it will run, what risks or cost concerns were found, and why. Only after explicit approval does a read-only query run against Elasticsearch.
 
